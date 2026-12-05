@@ -16,7 +16,6 @@ The initial planning decisions were closed on 2026-11-23. What remains is verifi
 | Whether local StoreKit transaction IDs repeat after clearing transactions in Xcode (the backend also compares the product or the covered period) | [018](decisions/018-database-schema.md) |
 | End-to-end purchase and cancellation from the iOS Simulator against the backend | [010](decisions/010-simulated-payments-storekit2.md) |
 | The `vibra-db` migrations run through DbUp, including the `$$` function bodies | [018](decisions/018-database-schema.md) |
-| Whether the Cloudflare Worker serves `previews/` like full tracks (Sprint 2) | [003](decisions/003-audio-storage-cdn.md) |
 
 ## Still to decide
 
@@ -27,6 +26,9 @@ The initial planning decisions were closed on 2026-11-23. What remains is verifi
 | Build and test the `Plan` model change in `vibra-ios` on a Mac | [018](decisions/018-database-schema.md) |
 | `IngestJob."Status"` values (Sprint 3) | [018](decisions/018-database-schema.md) |
 | Role of `POST /v1/subscriptions`, `POST /v1/purchases` and `GET /v1/me/purchases` given the StoreKit flow (not scheduled in Sprint 2) | [009](decisions/009-entitlements-backend.md), [010](decisions/010-simulated-payments-storekit2.md) |
+
+## Closed (2026-12-05)
+The Cloudflare Worker serves `previews/`: a 30 s preview played in the Run.cloud simulator through the deployed backend ([003](decisions/003-audio-storage-cdn.md)).
 
 ## Closed (2026-12-04)
 Cancellations reach the backend through `DELETE /v1/subscriptions/current`; refunds are not handled ([009](decisions/009-entitlements-backend.md), [010](decisions/010-simulated-payments-storekit2.md)) · entitlements response shape ([009](decisions/009-entitlements-backend.md)) · plan prices: monthly S/ 16.90, annual S/ 149.90 (`vibra-db/seeds/0002_plans.sql`).
