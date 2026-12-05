@@ -13,8 +13,10 @@ The initial planning decisions were closed on 2026-11-23. What remains is verifi
 | Rip format of the purchased CD (FLAC or WAV) | [004](decisions/004-audio-format-flac.md) |
 | Exact version number of "latest iOS" against installed Xcode | [008](decisions/008-ios-mvvm-local-packages.md) |
 | CDN domain setup for `vibra-images`; cover widths (proposal: 300, 600, 1200 px) | [003](decisions/003-audio-storage-cdn.md) |
-| Whether local StoreKit transaction IDs repeat after clearing transactions in Xcode | [018](decisions/018-database-schema.md) |
+| Whether local StoreKit transaction IDs repeat after clearing transactions in Xcode (the backend also compares the product or the covered period) | [018](decisions/018-database-schema.md) |
+| End-to-end purchase and cancellation from the iOS Simulator against the backend | [010](decisions/010-simulated-payments-storekit2.md) |
 | The `vibra-db` migrations run through DbUp, including the `$$` function bodies | [018](decisions/018-database-schema.md) |
+| Whether the Cloudflare Worker serves `previews/` like full tracks (Sprint 2) | [003](decisions/003-audio-storage-cdn.md) |
 
 ## Still to decide
 
@@ -24,6 +26,10 @@ The initial planning decisions were closed on 2026-11-23. What remains is verifi
 | Write `scripts/sync-db.sh` in `vibra-backend` (with the first migrations) | [002](decisions/002-postgres-dapper-npgsql.md) |
 | Build and test the `Plan` model change in `vibra-ios` on a Mac | [018](decisions/018-database-schema.md) |
 | `IngestJob."Status"` values (Sprint 3) | [018](decisions/018-database-schema.md) |
+| Role of `POST /v1/subscriptions`, `POST /v1/purchases` and `GET /v1/me/purchases` given the StoreKit flow (not scheduled in Sprint 2) | [009](decisions/009-entitlements-backend.md), [010](decisions/010-simulated-payments-storekit2.md) |
+
+## Closed (2026-12-04)
+Cancellations reach the backend through `DELETE /v1/subscriptions/current`; refunds are not handled ([009](decisions/009-entitlements-backend.md), [010](decisions/010-simulated-payments-storekit2.md)) · entitlements response shape ([009](decisions/009-entitlements-backend.md)) · plan prices: monthly S/ 16.90, annual S/ 149.90 (`vibra-db/seeds/0002_plans.sql`).
 
 ## Closed (2026-11-23)
 DbUp compatible with .NET 11 (spike, 2026-11-23) · Sprint length (3 × 8 days) · 3 native tools confirmed · DbUp · Hetzner VPS + Cloudflare R2/CDN · lossless for everyone · Simulator only · latest iOS · skeletons in Sprint 1 · catalog from owned CD.

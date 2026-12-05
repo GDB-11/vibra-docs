@@ -33,6 +33,7 @@ Both buckets exist.
 - **A new UUIDv4 per file**, separate from the entity's `<Table>Code` ([018](018-database-schema.md) stores the keys). Rejected: naming files after the album or track code (no extra column, but a replaced file keeps its address and caches may serve the old one).
 - A replaced file gets a new key and objects are never overwritten, so covers can be cached long-term. Old objects are deleted manually.
 - Store only the UUIDs and derive object keys from them; never store full URLs.
+- **Cover widths (2026-11-27):** a width never exceeds the source image. The demo album's source is 800×800, so its widths are 300, 600 and 800 (not the proposed 1200). The catalog API builds cover URLs only when `Images:BaseUrl` is configured; the width list is configuration, not stored per album. **Upload pending.**
 
 **Ingest flow:** pre-signed upload URL → upload `.flac` → storage event → worker (FFmpeg/ffprobe) validates, extracts metadata (Vorbis tags, duration) and embedded cover art, generates the 30 s AAC preview → track marked `Ready`.
 
@@ -45,4 +46,4 @@ Both buckets exist.
 - Cloudflare terms for serving audio through its CDN on the free plan.
 - Short-lived signed URLs: R2 presigned URLs work on the S3 endpoint, not on a CDN custom domain. Confirm how signed access is combined with CDN caching (e.g. Worker or token validation) and that `AVPlayer` range/seek works through it.
 - CDN domain setup for `vibra-images`.
-- Cover widths (proposal: 300, 600, 1200 px).
+- Cover widths for sources other than 800×800 (Sprint 3 ingest).

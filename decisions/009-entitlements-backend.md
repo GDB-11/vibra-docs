@@ -15,7 +15,7 @@ Otherwise: **403 + 30 s `previewUrl`** (freemium experience, useful paywall).
 
 ## Decided edge cases
 - Expired subscription: catalog access lost; **purchases always kept**.
-- Simulated refund: `Payment = Refunded` and the `Purchase` is removed (only case where a purchase is deleted).
+- Simulated refund: `Payment = Refunded` and the `Purchase` is removed (only case where a purchase is deleted). **Not implemented** (2026-12-04): only subscription cancellations are handled, so nothing deletes a purchase.
 - Album gains tracks later: a purchased album includes everything it has, today and tomorrow.
 - Buying an album while owning single tracks: accepted with no discount, showing "You already have X of N" (prorated discount = optional extra).
 - Double purchase: blocked by partial unique indexes on (`UserId`, `TrackId`) and (`UserId`, `AlbumId`).
@@ -41,6 +41,18 @@ GET    /v1/me/purchases
 GET    /v1/tracks/{id}/stream             → 200 signed URL | 403 + previewUrl
 POST   /v1/storekit/transactions          { productId, transactionId, expiresDate }   (demo mode)
 ```
+
+**Implementation status (2026-12-04):**
+
+| Endpoint | State |
+|---|---|
+| `GET /v1/plans`, `GET /v1/me/entitlements`, `GET /v1/tracks/{id}/stream` | Implemented |
+| `POST /v1/storekit/transactions` | Implemented (VIBR2-1111) |
+| `DELETE /v1/subscriptions/current` | Implemented (VIBR2-1111): sets `CancelAtPeriodEnd`, returns the entitlements, repeating it changes nothing, `404` without a current subscription |
+| `POST /v1/subscriptions`, `POST /v1/purchases`, `GET /v1/me/purchases` | Not implemented ([open-questions](../open-questions.md)) |
+
+- `GET /v1/me/entitlements` returns `{ hasActiveSubscription, subscription, purchasedTrackIds, purchasedAlbumIds }`; `subscription` is `{ planId, interval, status, currentPeriodEnd, cancelAtPeriodEnd }` or `null`.
+- Once the period ends, a canceled subscription reads as `Canceled` and any other as `Expired`.
 
 ## Consequences
 Every rule and edge case needs a test; billing tests use a fake `TimeProvider`. Payment side: [010](010-simulated-payments-storekit2.md).
