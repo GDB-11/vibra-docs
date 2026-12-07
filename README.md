@@ -9,12 +9,13 @@ Split from the original `Vibra-Decisiones.md`. Implementation-level rules live i
 | File | Content |
 |---|---|
 | [overview.md](overview.md) | Project summary, stack, architecture diagram |
-| [ios-native-tools.md](ios-native-tools.md) | The 3 native iOS tools required by the course |
+| [ios-native-tools.md](ios-native-tools.md) | The native iOS tools required by the course (3 confirmed + App Intents) |
 | [build-order.md](build-order.md) | Suggested build order |
 | [naming-and-copy.md](naming-and-copy.md) | Name, tagline, descriptions |
 | [open-questions.md](open-questions.md) | Single pending / to-verify list |
 | [sprints/sprint-1.md](sprints/sprint-1.md) | Sprint 1 export (Sprintmodus, Spanish) |
 | [sprints/sprint-2.md](sprints/sprint-2.md) | Sprint 2 export: items not carried over from Sprint 1 (Sprintmodus, Spanish) |
+| [sprints/sprint-3.md](sprints/sprint-3.md) | Sprint 3 export: native tools (widget, Live Activity, App Intents, research), artist images, Inicio shelves, Buscar, ingest, Library, offline, verification (Sprintmodus, Spanish) |
 
 ## Decisions
 
@@ -38,6 +39,7 @@ Split from the original `Vibra-Decisiones.md`. Implementation-level rules live i
 | 015 | Name: **Vibra** (see [naming-and-copy.md](naming-and-copy.md)) | Decided |
 | 017 | [Database conventions](decisions/017-database-conventions.md) | Decided |
 | 018 | [Database schema](decisions/018-database-schema.md) | Decided |
+| 019 | [App Intents as the 4th native iOS tool](decisions/019-app-intents-fourth-native-tool.md) | Decided |
 | R01 | [Microservices](decisions/r01-microservices.md) | Rejected |
 | R02 | [gRPC / GraphQL](decisions/r02-grpc-graphql.md) | Rejected |
 | R03 | [APNs push](decisions/r03-apns-push.md) | Rejected |

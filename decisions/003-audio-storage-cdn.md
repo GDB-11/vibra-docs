@@ -28,7 +28,7 @@ Both buckets exist.
 | Bucket | Access | Object key |
 |---|---|---|
 | `vibra-music` | Private, signed URLs | `tracks/{FileKey}.flac`, `previews/{FileKey}.m4a`, `uploads/{UploadKey}.flac` |
-| `vibra-images` | Read through CDN | `covers/{CoverKey}/{width}.jpg` |
+| `vibra-images` | Read through CDN | `covers/{CoverKey}/{width}.jpg`, `artists/{ImageKey}/{width}.jpg` (artists added 2026-12-06) |
 
 - **A new UUIDv4 per file**, separate from the entity's `<Table>Code` ([018](018-database-schema.md) stores the keys). Rejected: naming files after the album or track code (no extra column, but a replaced file keeps its address and caches may serve the old one).
 - A replaced file gets a new key and objects are never overwritten, so covers can be cached long-term. Old objects are deleted manually.

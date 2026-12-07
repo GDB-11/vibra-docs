@@ -28,7 +28,7 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 
 | Table | Main columns and rules |
 |---|---|
-| `"Artist"` ★ | `Name` |
+| `"Artist"` ★ | `Name`, `ImageKey` (uuid, nullable; added 2026-12-06) |
 | `"Album"` ★ | `ArtistId` (primary artist; "Various Artists" for compilations), `Title`, `ReleaseDate`, `CoverKey` (uuid, nullable), `PriceCents`, `Currency`, `StoreProductId` (unique, nullable) |
 | `"Track"` ★ | `AlbumId`, `Title`, `DiscNumber`, `TrackNumber` (unique per album and disc), `DurationMs`, `Status` (`Pending`, `Ready`, `Failed`), `PriceCents`, `Currency`, `StoreProductId` |
 | `"TrackArtist"` | `TrackId`, `ArtistId`, `Position` (credits and features) |
@@ -70,7 +70,7 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 
 | Topic | Rule |
 |---|---|
-| Nullable columns | Only `User."LockoutEnd"`, `RefreshToken."RevokedAt"` and `"ReplacedByRefreshTokenId"`, `Album."CoverKey"`, `"StoreProductId"` on `Album` and `Track`, `AudioFile."BitDepth"`, `Payment."StoreTransactionId"`, `Purchase."TrackId"` and `"AlbumId"`. All others are `NOT NULL`, including `IngestJob."ErrorMessage"` unless decided otherwise with that table |
+| Nullable columns | Only `User."LockoutEnd"`, `RefreshToken."RevokedAt"` and `"ReplacedByRefreshTokenId"`, `Album."CoverKey"`, `Artist."ImageKey"`, `"StoreProductId"` on `Album` and `Track`, `AudioFile."BitDepth"`, `Payment."StoreTransactionId"`, `Purchase."TrackId"` and `"AlbumId"`. All others are `NOT NULL`, including `IngestJob."ErrorMessage"` unless decided otherwise with that table |
 | `StoreProductId` | Unique on `Album`, `Track` and `Plan`; required on `Plan` |
 | Cascade | `RefreshToken` → `User`, `PlaylistTrack` → `Playlist`, `TrackArtist` → `Track`. All other FKs are `RESTRICT`, except the next row |
 | Token self-reference | `ReplacedByRefreshTokenId` uses `NO ACTION` (exception to [017](017-database-conventions.md)): it is checked at the end of the statement, so it does not block cascading a user's tokens |

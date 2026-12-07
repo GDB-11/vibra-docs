@@ -1,4 +1,4 @@
-# The 3 native iOS tools (course requirement)
+# The native iOS tools (course requirement)
 
 | # | Tool | What to implement | What to research and document |
 |---|---|---|---|
@@ -6,7 +6,9 @@
 | 2 | **AVFoundation + MediaPlayer** | Background `AVPlayer`, `AVAudioSession`, lock screen and Control Center with `MPNowPlayingInfoCenter`/`MPRemoteCommandCenter`, interruptions | Audio session lifecycle, HLS vs progressive download, audio routes (AirPods/Bluetooth), why the player lives outside the views |
 | 3 | **WidgetKit + ActivityKit** | "Now playing" widget and Live Activity (lock screen and Dynamic Island) driven from the app | Widget refresh budget, app–extension data sharing, Live Activity limits, local vs push-updated |
 
-**Reserve:** App Intents (Siri, Shortcuts, Spotlight) if time runs short or if the course counts WidgetKit and ActivityKit as one. *Idea, not a decision.*
+| 4 | **App Intents** | Play/pause intents, `AppShortcutsProvider` (Spanish phrases), `TrackEntity` for Shortcuts and Spotlight | `AppIntent`, `AppEntity`, `AppShortcutsProvider`, Siri/Shortcuts/Spotlight integration, Simulator limitations |
+
+**4th tool confirmed (2026-12-06):** App Intents, previously the reserve, is now decided ([019](decisions/019-app-intents-fourth-native-tool.md)) and planned in Sprint 3 (it also covers the case where the course counts WidgetKit and ActivityKit as one). The 3 tools confirmed on 2026-11-23 are unchanged.
 
 **Dropped to avoid paid-account or special-permission dependencies:** [APNs](decisions/r03-apns-push.md), [CarPlay](decisions/r05-carplay.md), [Sign in with Apple](decisions/r04-sign-in-with-apple.md).
 

@@ -21,11 +21,17 @@ The initial planning decisions were closed on 2026-11-23. What remains is verifi
 
 | Item | Related |
 |---|---|
-| Which features to cut if time runs short (Library, offline downloads) | [build-order.md](build-order.md) |
+| Which features to cut if time runs short. Sprint 3 keeps both Library and offline downloads (priority media/baja, cut first) | [build-order.md](build-order.md) |
 | Write `scripts/sync-db.sh` in `vibra-backend` (with the first migrations) | [002](decisions/002-postgres-dapper-npgsql.md) |
 | Build and test the `Plan` model change in `vibra-ios` on a Mac | [018](decisions/018-database-schema.md) |
-| `IngestJob."Status"` values (Sprint 3) | [018](decisions/018-database-schema.md) |
+| `IngestJob."Status"` values (first task of Sprint 3 ingest) | [018](decisions/018-database-schema.md) |
+| What happens to offline downloads when a subscription expires (to verify) | [009](decisions/009-entitlements-backend.md) |
+| Where the 4 research documents live (proposed: `research/`, in Spanish) | [ios-native-tools.md](ios-native-tools.md) |
 | Role of `POST /v1/subscriptions`, `POST /v1/purchases` and `GET /v1/me/purchases` given the StoreKit flow (not scheduled in Sprint 2) | [009](decisions/009-entitlements-backend.md), [010](decisions/010-simulated-payments-storekit2.md) |
+
+## Closed (2026-12-06)
+Artist pictures: nullable `Artist."ImageKey"` at `artists/{ImageKey}/{width}.jpg`, same widths as covers ([018](decisions/018-database-schema.md), [003](decisions/003-audio-storage-cdn.md)) · Inicio becomes curated shelves (new releases, featured artists, Tus compras); no "Todas las canciones" · Buscar and Mis compras (in Biblioteca) added to Sprint 3.
+App Intents confirmed as the 4th native tool, planned in Sprint 3 ([ios-native-tools.md](ios-native-tools.md)).
 
 ## Closed (2026-12-05)
 The Cloudflare Worker serves `previews/`: a 30 s preview played in the Run.cloud simulator through the deployed backend ([003](decisions/003-audio-storage-cdn.md)).
