@@ -54,5 +54,17 @@ POST   /v1/storekit/transactions          { productId, transactionId, expiresDat
 - `GET /v1/me/entitlements` returns `{ hasActiveSubscription, subscription, purchasedTrackIds, purchasedAlbumIds }`; `subscription` is `{ planId, interval, status, currentPeriodEnd, cancelAtPeriodEnd }` or `null`.
 - Once the period ends, a canceled subscription reads as `Canceled` and any other as `Expired`.
 
+## Lock flag in catalog reads
+**Changed 2026-12-06** (requested by the user; VIBR2-1148): the iOS app must not apply access rules, so catalog reads carry the answer.
+
+- `TrackResponse` and `AlbumResponse` have a required boolean `isLocked`, computed for the authenticated user. Covered: `listTracks`, `getTrack`, `listAlbums`, `getAlbum`, `listAlbumTracks`, `listArtistAlbums`. `operationId`s are unchanged. `TrackAlbum` (the album nested in a track) has no flag.
+- **Track:** locked unless the user has an active subscription, a purchase of the track, or a purchase of its album. This is exactly the `CanPlay` rule, so the lock icon and the `403` on `GET /v1/tracks/{id}/stream` cannot disagree.
+- **Album:** locked unless the user has an active subscription or a purchase of that album. Buying single tracks does **not** unlock the album, so an album can be locked while some of its tracks are not.
+- **How:** Catalog cannot reference Billing (Billing already references Catalog). Catalog declares `ICatalogAccess`; Billing implements it on top of `IEntitlementService.GetAsync`. Rights are read once per request, not per item.
+- **Caching:** the ETag hashes the body, so it differs per user and changes after a purchase or when the subscription ends. Responses stay `Cache-Control: private`.
+- A deleted account gets `401` on these reads, like `GET /v1/me/entitlements`.
+- `GET /v1/me/entitlements` stays: the app still needs it for the subscription state and for refreshing the locks after a purchase.
+- Contract release: `vibra-contracts` v0.10.0 (backward-compatible addition).
+
 ## Consequences
 Every rule and edge case needs a test; billing tests use a fake `TimeProvider`. Payment side: [010](010-simulated-payments-storekit2.md).
