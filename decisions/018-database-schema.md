@@ -80,6 +80,7 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 
 ### Search and genres
 - **There is no Search module** (removed, [001](001-modular-monolith.md)). Catalog's first migration runs `CREATE EXTENSION IF NOT EXISTS pg_trgm`; trigram (and full-text) indexes go on `Artist."Name"`, `Album."Title"` and `Track."Title"`; Catalog serves search. Both are GIN indexes; full-text uses `to_tsvector('simple', …)` (no language stemming), and queries must use the same expression.
+- **Accents (2026-12-12, VIBR2-1191):** search ignores accents. Catalog `0003` adds `unaccent` and the `IMMUTABLE` wrapper `catalog.immutable_unaccent`, and rebuilds the six search indexes on it. `ñ` also matches `n`.
 - **Genres:** omitted. The original draft listed them under Catalog; add them if a screen needs them.
 
 ## Consequences
