@@ -16,6 +16,7 @@ Split from the original `Vibra-Decisiones.md`. Implementation-level rules live i
 | [sprints/sprint-1.md](sprints/sprint-1.md) | Sprint 1 export (Sprintmodus, Spanish) |
 | [sprints/sprint-2.md](sprints/sprint-2.md) | Sprint 2 export: items not carried over from Sprint 1 (Sprintmodus, Spanish) |
 | [sprints/sprint-3.md](sprints/sprint-3.md) | Sprint 3 export: native tools (widget, Live Activity, App Intents, research), artist images, Inicio shelves, Buscar, ingest, Library, offline, verification (Sprintmodus, Spanish) |
+| [sprints/sprint-3-checklist.md](sprints/sprint-3-checklist.md) | Sprint 3 PBI checklist in suggested order, with affected repos (Spanish) |
 
 ## Decisions
 
