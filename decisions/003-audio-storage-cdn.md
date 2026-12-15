@@ -35,7 +35,12 @@ Both buckets exist.
 - Store only the UUIDs and derive object keys from them; never store full URLs.
 - **Cover widths (2026-11-27):** a width never exceeds the source image. The demo album's source is 800×800, so its widths are 300, 600 and 800 (not the proposed 1200). The catalog API builds cover URLs only when `Images:BaseUrl` is configured; the width list is configuration, not stored per album. **Upload pending.**
 
-**Ingest flow:** pre-signed upload URL → upload `.flac` → storage event → worker (FFmpeg/ffprobe) validates, extracts metadata (Vorbis tags, duration) and embedded cover art, generates the 30 s AAC preview → track marked `Ready`.
+**Ingest flow (changed 2026-12-14, VIBR2-1200):** an admin creates an ingest job → pre-signed upload URL → upload `.flac` to R2 → **the admin confirms the upload to the API** → the worker **polls the job table**, validates the file (FFmpeg/ffprobe), extracts its metadata, copies the validated bytes to `tracks/{FileKey}.flac` → track marked `Ready`.
+
+- **Replaces the storage event.** R2 event notifications go through Cloudflare Queues, which needs a queue, another token and a consumer. A confirm call plus polling needs none of that and can be tested locally.
+- Admins are the accounts listed in `Admin:UserCodes`; there are no roles ([018](018-database-schema.md)).
+- The API and worker use an R2 API token limited to `vibra-music` (S3 API).
+- **Pending:** the 30 s AAC preview (its own backlog item, which decides whether `Ready` should wait for it), Vorbis tags and embedded cover art.
 
 ## Consequences
 - Signed URL lifetimes short; never log full signed URLs.

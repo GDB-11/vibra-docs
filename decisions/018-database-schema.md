@@ -38,7 +38,7 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 | Table | Main columns and rules |
 |---|---|
 | `"AudioFile"` | `TrackId`, `Kind` (`Full`, `Preview`), `FileKey` (uuid, unique), `SizeBytes`, `DurationMs`, `SampleRateHz`, `BitDepth` (nullable), `Channels`; unique (`TrackId`, `Kind`) |
-| `"IngestJob"` ★ (Sprint 3) | `TrackId`, `UploadKey` (uuid), `Status`, `ErrorMessage` |
+| `"IngestJob"` ★ | `TrackId`, `UploadKey` (uuid, unique), `Status`, `ErrorMessage` (nullable), `AttemptCount`, `StartedAt` (nullable); at most one `Queued`/`Processing` job per track |
 
 ### `library`
 
@@ -70,7 +70,7 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 
 | Topic | Rule |
 |---|---|
-| Nullable columns | Only `User."LockoutEnd"`, `RefreshToken."RevokedAt"` and `"ReplacedByRefreshTokenId"`, `Album."CoverKey"`, `Artist."ImageKey"`, `"StoreProductId"` on `Album` and `Track`, `AudioFile."BitDepth"`, `Payment."StoreTransactionId"`, `Purchase."TrackId"` and `"AlbumId"`. All others are `NOT NULL`, including `IngestJob."ErrorMessage"` unless decided otherwise with that table |
+| Nullable columns | Only `User."LockoutEnd"`, `RefreshToken."RevokedAt"` and `"ReplacedByRefreshTokenId"`, `Album."CoverKey"`, `Artist."ImageKey"`, `"StoreProductId"` on `Album` and `Track`, `AudioFile."BitDepth"`, `Payment."StoreTransactionId"`, `Purchase."TrackId"` and `"AlbumId"`. All others are `NOT NULL`, except `IngestJob."ErrorMessage"` and `"StartedAt"` (see Ingest jobs) |
 | `StoreProductId` | Unique on `Album`, `Track` and `Plan`; required on `Plan` |
 | Cascade | `RefreshToken` → `User`, `PlaylistTrack` → `Playlist`, `TrackArtist` → `Track`. All other FKs are `RESTRICT`, except the next row |
 | Token self-reference | `ReplacedByRefreshTokenId` uses `NO ACTION` (exception to [017](017-database-conventions.md)): it is checked at the end of the statement, so it does not block cascading a user's tokens |
@@ -79,6 +79,22 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 | Lockout | No `LockoutEnabled` column; the Dapper Identity store can treat lockout as always enabled |
 
 - **Public codes (2026-12-13, VIBR2-1210):** `PlaylistTrack."PlaylistTrackCode"` and `PlayEvent."PlayEventCode"` (unique), because the API exposes these rows: a repeated track needs its own entry identifier, and both lists are cursor-paginated. Added by `library/0002` and `history/0002`, with `CHECK`s on `Playlist."Name"` (1–100) and `PlaylistTrack."Position"` (not negative).
+
+### Ingest jobs (2026-12-14, VIBR2-1201)
+
+| `IngestJob."Status"` | Meaning | Next |
+|---|---|---|
+| `AwaitingUpload` | Created; the file is not confirmed | `Queued` |
+| `Queued` | Upload confirmed; waiting for the worker | `Processing` |
+| `Processing` | Claimed by the worker | `Succeeded`, `Failed`, or `Queued` to retry |
+| `Succeeded` | `AudioFile` saved and track `Ready` | final |
+| `Failed` | Invalid file, or retries exhausted | final; create a new job |
+
+- `ErrorMessage` is set if and only if the status is `Failed` (`CHECK`), and is safe to show to the admin.
+- `AttemptCount` and `StartedAt` (business time) support retries and taking over a job whose worker died: after 15 minutes in `Processing` it is claimed again. A job that fails for infrastructure reasons is retried up to 3 times.
+- A partial unique index allows one `Queued` or `Processing` job per track. Unconfirmed jobs do not block.
+- A track that already has full audio cannot be ingested again (replacing audio is not supported yet).
+- Added by `streaming/0002`.
 
 ### Search and genres
 - **There is no Search module** (removed, [001](001-modular-monolith.md)). Catalog's first migration runs `CREATE EXTENSION IF NOT EXISTS pg_trgm`; trigram (and full-text) indexes go on `Artist."Name"`, `Album."Title"` and `Track."Title"`; Catalog serves search. Both are GIN indexes; full-text uses `to_tsvector('simple', …)` (no language stemming), and queries must use the same expression.
@@ -89,9 +105,8 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 - Changes the data model of [009](009-entitlements-backend.md): `Purchase.item_id` split in two, `Plan.code` dropped.
 - Seeds use fixed `<Table>Code`, `FileKey` and `CoverKey` values, so files uploaded by hand still match after a database reset.
 - Sprint 1: the DbUp and Catalog migration tasks follow 017 and this decision (the sprint file is unchanged).
-- Initial migrations are in `vibra-db` (2026-11-26), one per module. `IngestJob` is not included (Sprint 3). They were applied with `psql` on PostgreSQL 18, not yet through DbUp.
+- Initial migrations are in `vibra-db` (2026-11-26), one per module. `IngestJob` came later, in `streaming/0002`. They were applied with `psql` on PostgreSQL 18, not yet through DbUp.
 
 ## Open items
 - **To verify:** whether local StoreKit transaction IDs repeat after clearing transactions in Xcode. Until then, no unique constraint on `StoreTransactionId`.
-- `IngestJob."Status"` values are not defined yet (Sprint 3).
 - **To verify:** the migrations run through DbUp, including the `$$` function bodies (DbUp substitutes `$name$` variables).
