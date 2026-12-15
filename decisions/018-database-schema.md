@@ -87,7 +87,7 @@ No role tables. ASP.NET Core Identity ([007](007-auth-identity-jwt-refresh.md)) 
 | `AwaitingUpload` | Created; the file is not confirmed | `Queued` |
 | `Queued` | Upload confirmed; waiting for the worker | `Processing` |
 | `Processing` | Claimed by the worker | `Succeeded`, `Failed`, or `Queued` to retry |
-| `Succeeded` | `AudioFile` saved and track `Ready` | final |
+| `Succeeded` | `Full` and `Preview` `AudioFile` saved and track `Ready` | final |
 | `Failed` | Invalid file, or retries exhausted | final; create a new job |
 
 - `ErrorMessage` is set if and only if the status is `Failed` (`CHECK`), and is safe to show to the admin.
