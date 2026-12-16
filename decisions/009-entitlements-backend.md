@@ -66,5 +66,16 @@ POST   /v1/storekit/transactions          { productId, transactionId, expiresDat
 - `GET /v1/me/entitlements` stays: the app still needs it for the subscription state and for refreshing the locks after a purchase.
 - Contract release: `vibra-contracts` v0.10.0 (backward-compatible addition).
 
+## Offline downloads
+**Decided 2026-12-15** (VIBR2-1223).
+
+- `GET /v1/tracks/{id}/download` → `200 { url, expiresAt, availableUntil }` | `403` `urn:vibra:problem:download-locked`. It grants exactly when `CanPlay` does; previews cannot be downloaded.
+- `availableUntil` is `null` when the track or its album is purchased (a purchase wins over a subscription) and `current_period_end` when access comes only from the subscription. The app stores it and does not work out rights itself.
+- **When the subscription expires, the download is locked and the file is kept.** Past `availableUntil` the app asks the endpoint again before playing: a renewal unlocks it without downloading again; a `403` or no connection keeps it locked. Purchased downloads never lock.
+- Rejected: deleting the file at expiry (a renewal would mean downloading the FLACs again) and keeping it playable (one month of subscription would give the catalog forever).
+- Signing out or losing the session deletes all downloads on the device, purchased ones included.
+- **Known limitations:** not DRM. The FLAC is not encrypted and expiry is checked against the device clock. A refund is not seen by a download already marked as purchased. Production would use encrypted assets with license renewal.
+- Contract release: `vibra-contracts` v0.16.0 (backward-compatible addition).
+
 ## Consequences
 Every rule and edge case needs a test; billing tests use a fake `TimeProvider`. Payment side: [010](010-simulated-payments-storekit2.md).

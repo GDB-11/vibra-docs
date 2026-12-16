@@ -25,9 +25,11 @@ The initial planning decisions were closed on 2026-11-23. What remains is verifi
 | Write `scripts/sync-db.sh` in `vibra-backend` (with the first migrations) | [002](decisions/002-postgres-dapper-npgsql.md) |
 | Build and test the `Plan` model change in `vibra-ios` on a Mac | [018](decisions/018-database-schema.md) |
 | `IngestJob."Status"` values (first task of Sprint 3 ingest) | [018](decisions/018-database-schema.md) |
-| What happens to offline downloads when a subscription expires (to verify) | [009](decisions/009-entitlements-backend.md) |
 | Where the 4 research documents live (proposed: `research/`, in Spanish) | [ios-native-tools.md](ios-native-tools.md) |
 | Role of `POST /v1/subscriptions`, `POST /v1/purchases` and `GET /v1/me/purchases` given the StoreKit flow (not scheduled in Sprint 2) | [009](decisions/009-entitlements-backend.md), [010](decisions/010-simulated-payments-storekit2.md) |
+
+## Closed (2026-12-15)
+Offline downloads when a subscription expires: locked, file kept, unlocked by a renewal; purchased downloads never lock ([009](decisions/009-entitlements-backend.md)).
 
 ## Closed (2026-12-06)
 Artist pictures: nullable `Artist."ImageKey"` at `artists/{ImageKey}/{width}.jpg`, same widths as covers ([018](decisions/018-database-schema.md), [003](decisions/003-audio-storage-cdn.md)) · Inicio becomes curated shelves (new releases, featured artists, Tus compras); no "Todas las canciones" · Buscar and Mis compras (in Biblioteca) added to Sprint 3.
