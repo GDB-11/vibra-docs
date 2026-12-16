@@ -17,6 +17,10 @@ Split from the original `Vibra-Decisiones.md`. Implementation-level rules live i
 | [sprints/sprint-2.md](sprints/sprint-2.md) | Sprint 2 export: items not carried over from Sprint 1 (Sprintmodus, Spanish) |
 | [sprints/sprint-3.md](sprints/sprint-3.md) | Sprint 3 export: native tools (widget, Live Activity, App Intents, research), artist images, Inicio shelves, Buscar, ingest, Library, offline, verification (Sprintmodus, Spanish) |
 | [sprints/sprint-3-checklist.md](sprints/sprint-3-checklist.md) | Sprint 3 PBI checklist in suggested order, with affected repos (Spanish) |
+| [research/storekit-2.md](research/storekit-2.md) | Research on StoreKit 2: StoreKit 1 differences, product types, transaction verification, `StoreKitTest`, guideline 3.1.1 (Spanish) |
+| [research/avfoundation-mediaplayer.md](research/avfoundation-mediaplayer.md) | Research on AVFoundation + MediaPlayer: `AVAudioSession` lifecycle, HLS vs progressive download, audio routes, why the player lives outside the views (Spanish) |
+| [research/widgetkit-activitykit.md](research/widgetkit-activitykit.md) | Research on WidgetKit + ActivityKit: widget refresh budget, app–extension data sharing, Live Activity limits, local vs push updates (Spanish) |
+| [research/app-intents.md](research/app-intents.md) | Research on App Intents: `AppIntent`, `AppEntity`, `AppShortcutsProvider`, Siri/Shortcuts/Spotlight integration, Simulator limitations (Spanish) |
 
 ## Decisions
 
